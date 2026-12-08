@@ -96,12 +96,16 @@ p { text-wrap: pretty; }
   transition: background .3s, box-shadow .3s, height .3s;
 }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.site-header.is-solid, .page-inner .site-header {
+/* Glass background lives on a pseudo-element: a backdrop-filter on the header itself
+   would become the containing block for the fixed mobile drawer and clip it. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
   background: rgba(11, 18, 51, .92);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 10px 30px -12px rgba(0, 0, 0, .4);
 }
+.site-header.is-solid::before, .page-inner .site-header::before, .nav-open .site-header::before { opacity: 1; }
 .brand { display: flex; align-items: center; flex: none; }
 .brand img { height: 44px; width: auto; }
 
@@ -140,7 +144,7 @@ p { text-wrap: pretty; }
 .dropdown a:hover .icon { opacity: 1; transform: none; }
 .nav-cta { margin-left: .75rem; padding: .7rem 1.15rem; }
 
-.menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; color: #fff; align-items: center; justify-content: center; background: rgba(255, 255, 255, .1); }
+.menu-btn { position: relative; display: none; width: 44px; height: 44px; border-radius: 12px; color: #fff; align-items: center; justify-content: center; background: rgba(255, 255, 255, .1); }
 .menu-btn .icon { width: 24px; height: 24px; }
 .menu-btn .icon-close { display: none; }
 
