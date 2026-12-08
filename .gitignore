@@ -1,0 +1,9 @@
+# Personal documents that are not part of the website
+pic/*.docx
+pic/*.pdf
+
+# OS / editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
