@@ -11,14 +11,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("ucp-theme");if(t)d.dataset.theme=t;if(sessionStorage.getItem("ucp-seen"))d.classList.add("seen");}catch(e){}})(document.documentElement);</script>
+    <script src="search-index.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="page-inner">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="preloader" aria-hidden="true"><div class="preloader-inner"><img src="pic/ucp0.png" alt="" width="96" height="96"><span class="preloader-bar"><span></span></span></div></div>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
     <div class="container">
         <a class="brand" href="index.html" aria-label="UCP Faisalabad — home"><img src="pic/ucp123.png" alt="University of Central Punjab" width="530" height="133"></a>
-        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="nav-list">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -29,9 +32,23 @@
                 <li class="nav-item"><a class="btn btn-primary nav-cta" href="contact.html">Contact Us <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
             </ul>
         </nav>
+        <div class="header-actions">
+            <button class="icon-btn" data-search-open aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Light / dark"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
     </div>
 </header>
 <div class="nav-backdrop" aria-hidden="true"></div>
+<div class="search-modal" data-search hidden>
+    <div class="search-scrim" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+        <div class="search-bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search programmes, courses, events, facilities…" aria-label="Search" autocomplete="off" spellcheck="false"><button class="search-esc" data-search-close>Esc</button></div>
+        <div class="search-results" role="listbox" aria-label="Results"></div>
+        <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>Enter</kbd> to open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> anywhere</span></div>
+    </div>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
 <main id="main">
 <section class="page-hero">
     
@@ -104,6 +121,12 @@
 </article></div>
     </div>
 </section>
+<section class="section">
+    <div class="container">
+        <div class="section-head center" data-reveal><div><span class="eyebrow">Timeline</span><h2>The year at UCP, month by month</h2><p>Every event, exam and holiday from 2024 in one place.</p></div></div>
+        <ol class="timeline"><li class="tl-item" data-reveal><div class="tl-date"><strong>3</strong><span>Feb 2024</span></div><a class="tl-card" href="seminar.html"><img src="pic/seminar.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Seminars</span><h3>Entrepreneurship Seminar</h3><p>3 February 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>13</strong><span>Feb 2024</span></div><a class="tl-card" href="expo.html"><img src="pic/inova8expo.jpg" alt="" loading="lazy"><div><span class="tl-cat">Expos</span><h3>UCP Innov8 Expo 2024</h3><p>13 February 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>14</strong><span>Feb 2024</span></div><a class="tl-card" href="expo.html"><img src="pic/lawin.jpg" alt="" loading="lazy"><div><span class="tl-cat">Expos</span><h3>UCP Law-In 2024</h3><p>14 February 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>18</strong><span>Feb 2024</span></div><a class="tl-card" href="sports.html"><img src="pic/gameon.jpg" alt="" loading="lazy"><div><span class="tl-cat">Sports</span><h3>UCP Game On 2024</h3><p>18 February 2024 – 20 February 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>27</strong><span>Feb 2024</span></div><a class="tl-card" href="expo.html"><img src="pic/basicdisplay.jpg" alt="" loading="lazy"><div><span class="tl-cat">Expos</span><h3>Basic Electronics Display</h3><p>27 February 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>10</strong><span>Apr 2024</span></div><a class="tl-card" href="holidays.html"><img src="pic/Eid-Al-Adha.jpg" alt="" loading="lazy"><div><span class="tl-cat">Holidays</span><h3>Eid-ul-Fitr</h3><p>10 April 2024 – 12 April 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>28</strong><span>Apr 2024</span></div><a class="tl-card" href="sports.html"><img src="pic/ucl.jpg" alt="" loading="lazy"><div><span class="tl-cat">Sports</span><h3>UCP Cricket League</h3><p>28 April 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>15</strong><span>May 2024</span></div><a class="tl-card" href="exam.html"><img src="pic/exam 1.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Examinations</span><h3>Mid Term Examinations</h3><p>15 May 2024 – 22 May 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>17</strong><span>Jun 2024</span></div><a class="tl-card" href="holidays.html"><img src="pic/adha.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Holidays</span><h3>Eid-ul-Adha</h3><p>17 June 2024 – 19 June 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>30</strong><span>Jun 2024</span></div><a class="tl-card" href="eventsnews.html"><img src="pic/qwali night.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Events</span><h3>Qawali Night</h3><p>30 June 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>13</strong><span>Jul 2024</span></div><a class="tl-card" href="expo.html"><img src="pic/eraexpo.jpg" alt="" loading="lazy"><div><span class="tl-cat">Expos</span><h3>UCP Era Expo 2024</h3><p>13 July 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>17</strong><span>Jul 2024</span></div><a class="tl-card" href="holidays.html"><img src="pic/ashura.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Holidays</span><h3>Youm-e-Ashura</h3><p>17 July 2024 – 18 July 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>22</strong><span>Jul 2024</span></div><a class="tl-card" href="exam.html"><img src="pic/exam 2.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Examinations</span><h3>Final Term Examinations</h3><p>22 July 2024 – 1 August 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>29</strong><span>Jul 2024</span></div><a class="tl-card" href="eventsnews.html"><img src="pic/concerts.jpeg" alt="" loading="lazy"><div><span class="tl-cat">Events</span><h3>Concerts</h3><p>29 July 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>21</strong><span>Sep 2024</span></div><a class="tl-card" href="eventsnews.html"><img src="pic/expo.jpg" alt="" loading="lazy"><div><span class="tl-cat">Events</span><h3>DLD Expo</h3><p>22 September 2024</p></div></a></li><li class="tl-item" data-reveal><div class="tl-date"><strong>22</strong><span>Sep 2024</span></div><a class="tl-card" href="eventsnews.html"><img src="pic/djnight.jpg" alt="" loading="lazy"><div><span class="tl-cat">Events</span><h3>DJ Night</h3><p>22 September 2024</p></div></a></li></ol>
+    </div>
+</section>
 </main>
 <footer class="site-footer">
     <div class="container">
@@ -129,6 +152,7 @@
             <a href="contact.html">Contact &amp; directions</a>
         </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">UCP Faisalabad</div>
 </footer>
 <button class="to-top" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 </body>

@@ -11,14 +11,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("ucp-theme");if(t)d.dataset.theme=t;if(sessionStorage.getItem("ucp-seen"))d.classList.add("seen");}catch(e){}})(document.documentElement);</script>
+    <script src="search-index.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="page-home">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="preloader" aria-hidden="true"><div class="preloader-inner"><img src="pic/ucp0.png" alt="" width="96" height="96"><span class="preloader-bar"><span></span></span></div></div>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
     <div class="container">
         <a class="brand" href="index.html" aria-label="UCP Faisalabad — home"><img src="pic/ucp123.png" alt="University of Central Punjab" width="530" height="133"></a>
-        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="nav-list">
                 <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
@@ -29,12 +32,27 @@
                 <li class="nav-item"><a class="btn btn-primary nav-cta" href="contact.html">Contact Us <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
             </ul>
         </nav>
+        <div class="header-actions">
+            <button class="icon-btn" data-search-open aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Light / dark"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
     </div>
 </header>
 <div class="nav-backdrop" aria-hidden="true"></div>
+<div class="search-modal" data-search hidden>
+    <div class="search-scrim" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+        <div class="search-bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search programmes, courses, events, facilities…" aria-label="Search" autocomplete="off" spellcheck="false"><button class="search-esc" data-search-close>Esc</button></div>
+        <div class="search-results" role="listbox" aria-label="Results"></div>
+        <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>Enter</kbd> to open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> anywhere</span></div>
+    </div>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
 <main id="main">
 <section class="hero">
-    <div class="hero-bg"><img src="pic/web/hero.jpg" alt="UCP Faisalabad campus clock tower" fetchpriority="high"></div>
+    <div class="hero-bg"><img src="pic/web/hero.jpg" alt="UCP Faisalabad campus clock tower" fetchpriority="high" data-parallax></div>
+    <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container">
         <span class="eyebrow">Faisalabad Campus</span>
         <h1>University of <span>Central</span> Punjab</h1>
@@ -44,15 +62,18 @@
             <a class="btn btn-light" href="about.html">Discover UCP</a>
         </div>
         <div class="stats">
-            <div class="stat"><strong>6</strong><span>Degree programmes</span></div>
-            <div class="stat"><strong>4 yrs</strong><span>8 semesters each</span></div>
-            <div class="stat"><strong>130+</strong><span>Credit hours per degree</span></div>
-            <div class="stat"><strong>6</strong><span>Campus facilities</span></div>
+            <div class="stat"><strong data-count="6">6</strong><span>Degree programmes</span></div>
+            <div class="stat"><strong data-count="4" data-suffix=" yrs">4 yrs</strong><span>8 semesters each</span></div>
+            <div class="stat"><strong data-count="130" data-suffix="+">130+</strong><span>Credit hours per degree</span></div>
+            <div class="stat"><strong data-count="6">6</strong><span>Campus facilities</span></div>
         </div>
     </div>
+    <a class="scroll-cue" href="#welcome" aria-label="Scroll to content"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg><span>Scroll</span></a>
 </section>
 
-<section class="section">
+<div class="ticker" aria-label="Programmes and campus life"><div class="ticker-track"><div class="ticker-group"><span>BS Computer Science</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Mathematics</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS English</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Psychology</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Zoology</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BBA (Post ADP)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Library</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Computer Lab</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Electronics Lab</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Game On</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Innov8 Expo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Seminars</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg></div><div class="ticker-group" aria-hidden="true"><span>BS Computer Science</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Mathematics</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS English</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Psychology</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BS Zoology</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>BBA (Post ADP)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Library</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Computer Lab</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Electronics Lab</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Game On</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Innov8 Expo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg><span>Seminars</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg></div></div></div>
+
+<section class="section" id="welcome">
     <div class="container split">
         <div class="split-media" data-reveal>
             <img src="pic/web/campus.jpg" alt="UCP Faisalabad campus building" loading="lazy">
@@ -82,8 +103,15 @@
 <section class="section">
     <div class="container">
         <div class="section-head" data-reveal><div><span class="eyebrow">Campus life</span><h2>Everything you need, all in one campus.</h2><p>From a million-volume library to green playgrounds — UCP is built for learning and living.</p></div><a class="btn btn-outline" href="survices.html">All services <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-        <div class="tiles"><a class="tile" href="library.html" data-reveal style="--d:0.00s"><img src="pic/library.jpg" alt="" loading="lazy"><h3>Library</h3><p>A hub of academic excellence with over a million volumes, quiet zones and collaborative spaces.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile" href="computerlab.html" data-reveal style="--d:0.08s"><img src="pic/complab.jpg" alt="" loading="lazy"><h3>Computer Lab</h3><p>High-performance machines, specialised software and expert support for every discipline.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile" href="electronicslab.html" data-reveal style="--d:0.16s"><img src="pic/biolab.jpg" alt="" loading="lazy"><h3>Electronics Lab</h3><p>Where theory meets practice — oscilloscopes, analyzers and a fully stocked component inventory.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile" href="bookshope.html" data-reveal style="--d:0.00s"><img src="pic/bookshop.jpg" alt="" loading="lazy"><h3>Bookshop</h3><p>Course texts, classic literature and new arrivals — with friendly, expert guidance.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile" href="canteen.html" data-reveal style="--d:0.08s"><img src="pic/redroof.jpg" alt="" loading="lazy"><h3>Canteen</h3><p>Fresh, affordable meals and a warm place to meet friends between classes.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile" href="playground.html" data-reveal style="--d:0.16s"><img src="pic/playground.jpg" alt="" loading="lazy"><h3>Playgrounds</h3><p>Acres of green fields and courts for cricket, football, basketball and more.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
+        <div class="bento"><a class="tile bento-1" href="library.html" data-reveal style="--d:0.00s"><img src="pic/web/library-1.jpg" alt="" loading="lazy"><h3>Library</h3><p>A hub of academic excellence with over a million volumes, quiet zones and collaborative spaces.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile bento-2" href="computerlab.html" data-reveal style="--d:0.08s"><img src="pic/complab.jpg" alt="" loading="lazy"><h3>Computer Lab</h3><p>High-performance machines, specialised software and expert support for every discipline.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile bento-3" href="electronicslab.html" data-reveal style="--d:0.16s"><img src="pic/biolab.jpg" alt="" loading="lazy"><h3>Electronics Lab</h3><p>Where theory meets practice — oscilloscopes, analyzers and a fully stocked component inventory.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile bento-4" href="bookshope.html" data-reveal style="--d:0.00s"><img src="pic/bookshop.jpg" alt="" loading="lazy"><h3>Bookshop</h3><p>Course texts, classic literature and new arrivals — with friendly, expert guidance.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile bento-5" href="canteen.html" data-reveal style="--d:0.08s"><img src="pic/redroof.jpg" alt="" loading="lazy"><h3>Canteen</h3><p>Fresh, affordable meals and a warm place to meet friends between classes.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a><a class="tile bento-6" href="playground.html" data-reveal style="--d:0.16s"><img src="pic/playground.jpg" alt="" loading="lazy"><h3>Playgrounds</h3><p>Acres of green fields and courts for cricket, football, basketball and more.</p><span class="tile-more">Explore <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a></div>
     </div>
+</section>
+
+<section class="section section-dark life">
+    <div class="container">
+        <div class="section-head" data-reveal><div><span class="eyebrow">Life at UCP</span><h2>More than a degree.</h2><p>Concerts, qawali nights, expos, leagues and seminars — a year at UCP is full of moments worth remembering.</p></div><a class="btn btn-light" href="events.html">Explore events <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div class="marquee"><div class="marquee-track"><div class="marquee-group"><figure><img src="pic/gameon.jpg" alt="" loading="lazy"><figcaption>Game On 2024</figcaption></figure><figure><img src="pic/concerts.jpeg" alt="" loading="lazy"><figcaption>Concerts</figcaption></figure><figure><img src="pic/eraexpo.jpg" alt="" loading="lazy"><figcaption>Era Expo 2024</figcaption></figure><figure><img src="pic/qwali night.jpeg" alt="" loading="lazy"><figcaption>Qawali Night</figcaption></figure><figure><img src="pic/ucl.jpg" alt="" loading="lazy"><figcaption>UCP Cricket League</figcaption></figure><figure><img src="pic/lawin.jpg" alt="" loading="lazy"><figcaption>Law-In 2024</figcaption></figure><figure><img src="pic/djnight.jpg" alt="" loading="lazy"><figcaption>DJ Night</figcaption></figure></div><div class="marquee-group" aria-hidden="true"><figure><img src="pic/gameon.jpg" alt="" loading="lazy"><figcaption>Game On 2024</figcaption></figure><figure><img src="pic/concerts.jpeg" alt="" loading="lazy"><figcaption>Concerts</figcaption></figure><figure><img src="pic/eraexpo.jpg" alt="" loading="lazy"><figcaption>Era Expo 2024</figcaption></figure><figure><img src="pic/qwali night.jpeg" alt="" loading="lazy"><figcaption>Qawali Night</figcaption></figure><figure><img src="pic/ucl.jpg" alt="" loading="lazy"><figcaption>UCP Cricket League</figcaption></figure><figure><img src="pic/lawin.jpg" alt="" loading="lazy"><figcaption>Law-In 2024</figcaption></figure><figure><img src="pic/djnight.jpg" alt="" loading="lazy"><figcaption>DJ Night</figcaption></figure></div></div></div><div class="marquee reverse"><div class="marquee-track"><div class="marquee-group"><figure><img src="pic/lawin.jpg" alt="" loading="lazy"><figcaption>Law-In 2024</figcaption></figure><figure><img src="pic/djnight.jpg" alt="" loading="lazy"><figcaption>DJ Night</figcaption></figure><figure><img src="pic/inova8expo.jpg" alt="" loading="lazy"><figcaption>Innov8 Expo</figcaption></figure><figure><img src="pic/seminar.jpeg" alt="" loading="lazy"><figcaption>Entrepreneurship Seminar</figcaption></figure><figure><img src="pic/basicdisplay.jpg" alt="" loading="lazy"><figcaption>Basic Electronics Display</figcaption></figure><figure><img src="pic/gameon.jpg" alt="" loading="lazy"><figcaption>Game On 2024</figcaption></figure><figure><img src="pic/concerts.jpeg" alt="" loading="lazy"><figcaption>Concerts</figcaption></figure></div><div class="marquee-group" aria-hidden="true"><figure><img src="pic/lawin.jpg" alt="" loading="lazy"><figcaption>Law-In 2024</figcaption></figure><figure><img src="pic/djnight.jpg" alt="" loading="lazy"><figcaption>DJ Night</figcaption></figure><figure><img src="pic/inova8expo.jpg" alt="" loading="lazy"><figcaption>Innov8 Expo</figcaption></figure><figure><img src="pic/seminar.jpeg" alt="" loading="lazy"><figcaption>Entrepreneurship Seminar</figcaption></figure><figure><img src="pic/basicdisplay.jpg" alt="" loading="lazy"><figcaption>Basic Electronics Display</figcaption></figure><figure><img src="pic/gameon.jpg" alt="" loading="lazy"><figcaption>Game On 2024</figcaption></figure><figure><img src="pic/concerts.jpeg" alt="" loading="lazy"><figcaption>Concerts</figcaption></figure></div></div></div>
 </section>
 
 <section class="section section-alt">
@@ -159,6 +187,7 @@
             <a href="contact.html">Contact &amp; directions</a>
         </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">UCP Faisalabad</div>
 </footer>
 <button class="to-top" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 </body>

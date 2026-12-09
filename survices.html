@@ -11,14 +11,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>(function(d){d.classList.replace("no-js","js");try{var t=localStorage.getItem("ucp-theme");if(t)d.dataset.theme=t;if(sessionStorage.getItem("ucp-seen"))d.classList.add("seen");}catch(e){}})(document.documentElement);</script>
+    <script src="search-index.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="page-inner">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="preloader" aria-hidden="true"><div class="preloader-inner"><img src="pic/ucp0.png" alt="" width="96" height="96"><span class="preloader-bar"><span></span></span></div></div>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
     <div class="container">
         <a class="brand" href="index.html" aria-label="UCP Faisalabad — home"><img src="pic/ucp123.png" alt="University of Central Punjab" width="530" height="133"></a>
-        <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <nav class="site-nav" id="site-nav" aria-label="Main">
             <ul class="nav-list">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -29,9 +32,23 @@
                 <li class="nav-item"><a class="btn btn-primary nav-cta" href="contact.html">Contact Us <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
             </ul>
         </nav>
+        <div class="header-actions">
+            <button class="icon-btn" data-search-open aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+            <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Light / dark"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
     </div>
 </header>
 <div class="nav-backdrop" aria-hidden="true"></div>
+<div class="search-modal" data-search hidden>
+    <div class="search-scrim" data-search-close></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the site">
+        <div class="search-bar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search programmes, courses, events, facilities…" aria-label="Search" autocomplete="off" spellcheck="false"><button class="search-esc" data-search-close>Esc</button></div>
+        <div class="search-results" role="listbox" aria-label="Results"></div>
+        <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>Enter</kbd> to open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> anywhere</span></div>
+    </div>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
 <main id="main">
 <section class="page-hero">
     
@@ -91,6 +108,7 @@
             <a href="contact.html">Contact &amp; directions</a>
         </div>
     </div>
+    <div class="footer-mark" aria-hidden="true">UCP Faisalabad</div>
 </footer>
 <button class="to-top" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5"/></svg></button>
 </body>
